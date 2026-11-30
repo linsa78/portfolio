@@ -30,16 +30,28 @@
 
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-      padding: 18px 24px;
+      padding: 14px 16px;
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(10,10,10,.85);
+      gap: 12px;
+      background: rgba(10,10,10,.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid transparent;
       transition: border-color .3s;
     }
     nav.scrolled { border-color: var(--border); }
-    .logo { font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-    .nav-links { display: flex; gap: 24px; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .logo {
+      font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex; gap: 12px; flex-wrap: nowrap;
+      font-size: 10px; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--muted);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; flex-shrink: 0; }
 
     .hero {
       min-height: 100vh;
@@ -274,6 +286,9 @@
     .fade.on { opacity: 1; transform: none; }
 
     @media (min-width: 768px) {
+      nav { padding: 18px 24px; }
+      .logo { font-size: 14px; }
+      .nav-links { gap: 24px; font-size: 11px; letter-spacing: .1em; }
       .hero { flex-direction: row; max-width: 1100px; margin: 0 auto; min-height: 100vh; }
       .hero-img { width: 48%; height: auto; min-height: 100vh; }
       .hero-img::after {
@@ -307,7 +322,7 @@
 <nav id="nav">
   <a href="#" class="logo">Эвелина</a>
   <div class="nav-links">
-    <a href="#about">Обо мне</a>
+    <a href="#about">О себе</a>
     <a href="#works">Работы</a>
     <a href="#pricing">Цены</a>
     <a href="#contact">Контакты</a>
